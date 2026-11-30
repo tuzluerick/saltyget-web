@@ -138,7 +138,7 @@ html[data-theme=light] .so:hover{background:rgba(0,0,0,.06)}
 .cols.single .row{padding:14px;gap:12px;align-items:flex-start}.cols.single .body{align-items:flex-start;gap:14px}
 .cols.single .ic{width:52px;height:52px;border-radius:14px;font-size:20px}
 .cols.single .nm{font-size:15px!important}.cols.single .id{font-size:11.5px}
-.cols.single .ds{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;color:var(--mu);margin-top:5px;line-height:1.4}
+.cols.single .ds{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;color:var(--mu);margin-top:5px;line-height:1.4}
 .cols.single .chev{display:none}.cols.single .cb{width:20px;height:20px;margin-top:2px}.cols.single .sel .cb::after{left:6px;top:1.5px}
 .brand{display:flex;align-items:center;gap:10px}#logo{cursor:pointer;outline:0}
 .ibtn{width:32px;height:32px;display:grid;place-items:center;flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;cursor:pointer;padding:0;font:inherit;font-size:18px;line-height:1}
@@ -350,7 +350,7 @@ html[data-theme=light] #bth2 .moon{opacity:0;transform:rotate(90deg) scale(.5)}
 header{row-gap:10px;min-width:0}
 header .brand{flex:1 1 260px;min-width:0}
 .bt{min-width:0}
-.tag{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tag{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .hr{flex:0 1 auto;min-width:0;max-width:100%;justify-content:flex-end}
 #os{flex-wrap:wrap;max-width:100%}#os button{white-space:nowrap;flex:0 1 auto}
 .bar{align-items:stretch}.bar input{min-width:120px}
@@ -464,8 +464,31 @@ body .dsl .dso>*:not(.di):not(.ck):not(.rk){min-width:0;overflow:hidden;text-ove
 }
 body.lx #lvl{display:none}#lvt{padding:2px 8px;line-height:1.2}
 </style>
-</head>
-<body>
+<style>
+#ldr{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg,#17191c);color:var(--tx,#e6e8eb);transition:opacity .45s}
+#ldr.x{opacity:0;pointer-events:none}
+#ldr b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+#ldr i{display:block;width:min(320px,70vw);height:6px;border-radius:6px;background:var(--bd,#33373d);overflow:hidden}
+#ldr i u{display:block;height:100%;width:0;background:linear-gradient(90deg,#9ca3af,#f3f4f6);transition:width .2s}
+#ldr span{font-size:13px;color:var(--mu,#8e949d)}
+</style><style>
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opts label{gap:7px;padding:6px 11px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx);font-size:12.5px;white-space:nowrap;transition:background .15s,border-color .15s}
+.opts label:hover{border-color:var(--ac)}
+.opts label:has(input:checked){border-color:var(--ac);background:rgba(180,186,195,.14)}
+.opts .mini{padding:5px 10px;border-radius:999px}
+</style><style>
+/* v39: CMD paneli biraz geniş; seçenekler tek satırda */
+@media (min-width:901px){:root{--side:352px}
+.opts{gap:6px}
+.opts label{padding:5px 9px;gap:5px;font-size:12px}
+.opts .mini{margin-left:auto}}
+/* v39: kategoriler her ekran genişliğinde alanı doldurur (en çok 5 sütun) */
+.cols:not(.single){display:grid;grid-template-columns:repeat(auto-fill,minmax(max(210px,calc((100% - 48px)/5)),1fr));gap:14px 12px;align-items:start}
+.cols:not(.single) .cat{flex:none;width:auto;min-width:0;max-width:none}
+@media (max-width:560px){.cols:not(.single){grid-template-columns:minmax(0,1fr)}}
+</style><style>#lvl .mini{margin:0 0 0 2px!important;padding:0 2px;border:0;background:none;box-shadow:none;font-size:12px;line-height:1;cursor:pointer}#lvl .mini:hover{transform:none;background:none;opacity:.8}</style></head>
+<body><div id="ldr"><b>SaltyGet</b><i><u id="ldb"></u></i><span id="ldt">0%</span></div>
 <canvas id="bg"></canvas>
 <aside class="side">
   <section class="pnl top">
@@ -1320,9 +1343,9 @@ dk|InfraRecorder|ChristianKindahl.InfraRecorder|infrarecorder.org|Ücretsiz CD/D
 NEW6.split("\n").forEach(function(l){var r=l.split("|");if(byId(r[2]))return;APPS.push([r[0],r[1],r[2],"https://"+r[3]+(r[3].indexOf("/")<0?"/":""),"",r[4]])});
 var FAV={"clsid2.mpc-hc":"https://mpc-hc.org/","Hibbiki.Chromium":"https://www.chromium.org/","Microsoft.Teams":"https://teams.microsoft.com/","Microsoft.OneDrive":"https://onedrive.live.com/"};
 var CHROME_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#ea4335" d="M24 24L4.95 13A22 22 0 0 1 43.05 13Z"/><path fill="#fbbc04" d="M24 24L43.05 13A22 22 0 0 1 24 46Z"/><path fill="#34a853" d="M24 24L24 46A22 22 0 0 1 4.95 13Z"/><circle cx="24" cy="24" r="10.5" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285f4"/></svg>';
-var LOCAL={"Google.Chrome":"data:image/svg+xml;utf8,"+encodeURIComponent(CHROME_SVG)};
+var LOCAL={};
 function ico(a,big){var d=el("div","ic"+(big?" big":""),a[1][0]),im=new Image(),k=0,u=FAV[a[2]]||a[3],host=u.replace(/^https?:\/\//,"").split("/")[0];var hh=0,jj;for(jj=0;jj<a[1].length;jj++)hh=(hh*31+a[1].charCodeAt(jj))%360;d.style.background="hsl("+hh+",32%,38%)";
-  var srcs=ICOK[a[2]]?[ICOK[a[2]]]:LOCAL[a[2]]?[LOCAL[a[2]]]:["https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=256&url="+encodeURIComponent(u),"https://www.google.com/s2/favicons?sz=256&domain="+encodeURIComponent(host),"https://icons.duckduckgo.com/ip3/"+host+".ico"];
+  var srcs=ICOK[a[2]]?[ICOK[a[2]]]:["https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=256&url="+encodeURIComponent(u),"https://www.google.com/s2/favicons?sz=256&domain="+encodeURIComponent(host),"https://icons.duckduckgo.com/ip3/"+host+".ico"];
   var best=null;
   function done(src,img){ICOK[a[2]]=src;d.className+=" ok";d.textContent="";d.appendChild(img)}
   im.onload=function(){
@@ -1332,7 +1355,7 @@ function ico(a,big){var d=el("div","ic"+(big?" big":""),a[1][0]),im=new Image(),
     k++;im.src=srcs[k]};
   im.onerror=function(){k++;if(k<srcs.length)im.src=srcs[k];else if(best){im.onload=null;im.onerror=null;im.src=best.src;done(best.src,im)}};
   im.src=srcs[0];return d}
-function dl(url){var f=document.createElement("iframe");f.style.display="none";f.src=url;document.body.appendChild(f);setTimeout(function(){f.remove()},90000)}
+function dl(url){if(!/^https:\/\//i.test(String(url)))return;var f=document.createElement("iframe");f.style.display="none";f.src=url;document.body.appendChild(f);setTimeout(function(){f.remove()},90000)}
 function bat(ids){var L=["@echo off","chcp 65001 >nul","title "+tr("SaltyGet kurulum"),"echo "+fmt("SaltyGet: {0} uygulama kurulacak",ids.length),"echo."];
   ids.forEach(function(i,k){var n=byId(i)[1].replace(/[&|<>^%()"]/g,"");L.push("echo ["+(k+1)+"/"+ids.length+"] "+n);L.push(cmdLines([i],"winget")[0]);L.push("echo.")});
   L.push("echo "+tr("Bitti."));L.push("pause");
@@ -1417,7 +1440,6 @@ DIRECT["GoTo.GoToMeeting"]="https://link.gotomeeting.com/latest-msi";
 
 
 DIRECT["ATLauncher.ATLauncher"]="https://atlauncher.com/download/exe-setup";
-DIRECT["Roblox.Roblox"]="https://setup.rbxcdn.com/version-4ea8e85481e34f46-RobloxPlayerInstaller.exe";
 DIRECT["RiotGames.Valorant.EU"]="https://valorant.secure.dyn.riotcdn.net/channels/public/x/installer/current/live.live.eu.exe";
 DIRECT["RiotGames.LeagueOfLegends.EUW"]="https://lol.secure.dyn.riotcdn.net/channels/public/x/installer/current/live.euw.exe";
 DIRECT["Amazon.Games"]="https://download.amazongames.com/AmazonGamesSetup.exe";
@@ -1440,7 +1462,6 @@ DIRECT["Microsoft.Sysinternals.ProcessMonitor"]="https://download.sysinternals.c
 DIRECT["IObit.AdvancedSystemCare"]="https://cdn.iobit.com/dl/advanced-systemcare-setup.exe";
 DIRECT["IObit.Uninstaller"]="https://cdn.iobit.com/dl/iobituninstaller.exe";
 DIRECT["AntibodySoftware.WizFile"]="https://antibody-software.com/files/wizfile_3_15_setup.exe";
-DIRECT["Piriform.Speccy"]="https://download.ccleaner.com/spsetup134.exe";
 
 
 
@@ -1535,7 +1556,6 @@ DIRECT["EaseUS.PartitionMaster"]="https://d1.easeus.com/epm/free/epm2080_free.ex
 
 
 DIRECT["CleverFiles.DiskDrill"]="https://win.cleverfiles.com/disk-drill-win-full.exe";
-DIRECT["Eassos.DiskGenius"]="https://download2.eassos.com/DGEngSetup6001631.exe";
 
 
 
@@ -1684,7 +1704,6 @@ DIRECT["SoftDeluxe.FreeDownloadManager"]="https://dn3.freedownloadmanager.org/6/
 
 
 
-DIRECT["Tonec.InternetDownloadManager"]="https://download.internetdownloadmanager.com/idman643build18.exe";
 
 DIRECT["pCloudAG.pCloudDrive"]="https://partner.pcloud.com/dl/win64";
 
@@ -1712,7 +1731,6 @@ DIRECT["Cockos.REAPER"]="https://www.reaper.fm/files/7.x/reaper786_x64-install.e
 
 
 
-DIRECT["RARLab.WinRAR"]="https://www.rarlab.com/rar/winrar-x64-723.exe";
 
 
 
@@ -1722,7 +1740,6 @@ DIRECT["REALiX.HWiNFO"]="https://www.sac.sk/download/utildiag/hwi_860x.exe";
 
 
 DIRECT["AntibodySoftware.WizTree"]="https://diskanalyzer.com/files/wiztree_4_34_setup.exe";
-DIRECT["UderzoSoftware.SpaceSniffer"]="https://www.uderzo.it/main_products/space_sniffer/files/spacesniffer_2_2_0_27_x64.zip";
 
 
 DIRECT["Ghisler.TotalCommander"]="https://totalcommander.ch/115801/tcmd115801x64.exe";
@@ -1949,7 +1966,6 @@ DIRECT["NordSecurity.NordPass"]="https://downloads.npass.app/windows/NordPassSet
 
 
 
-DIRECT["flux.flux"]="https://justgetflux.com/flux-setup4-150.exe";
 
 
 
@@ -1978,7 +1994,6 @@ DIRECT["Intel.IntelDriverAndSupportAssistant"]="https://dsadata.intel.com/instal
 
 
 DIRECT["Rem0o.FanControl"]="https://github.com/Rem0o/FanControl.Releases/releases/download/V286/FanControl_286_net_10_0_Installer.exe";
-DIRECT["FinalWire.AIDA64.Extreme"]="https://download.aida64.com/aida64extreme840.exe";
 DIRECT["Logitech.GHUB"]="https://download01.logi.com/web/ftp/pub/techsupport/gaming/lghub_installer.exe";
 
 DIRECT["Corsair.iCUE.5"]="https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe";
@@ -1986,7 +2001,6 @@ DIRECT["Corsair.iCUE.5"]="https://www3.corsair.com/software/CUE_V5/public/module
 
 
 
-DIRECT["HulubuluSoftware.AdvancedRenamer"]="https://www.advancedrenamer.com/down/win/advanced_renamer_setup_4_29_1.exe";
 
 
 
@@ -1994,7 +2008,6 @@ DIRECT["HulubuluSoftware.AdvancedRenamer"]="https://www.advancedrenamer.com/down
 
 
 
-DIRECT["Piriform.Recuva"]="https://download.ccleaner.com/rcsetup155.exe";
 DIRECT["Piriform.CCleaner"]="https://bits.avcdn.net/productfamily_CCLEANER7/insttype_FREE/platform_WIN/installertype_ONLINE/build_RELEASE";
 
 DIRECT["RevoUninstaller.RevoUninstaller"]="https://revouninstaller.b-cdn.net/ruf272/revosetup.exe";
@@ -2268,7 +2281,7 @@ function LVget(id){var m=LV.mem[id];if(m&&Date.now()-m.ts<LV.ttl)return Promise.
  return LV.pend[id]=LVq(function(){return LVfetch(id)}).then(function(o){delete LV.pend[id];o.id=id;o.ts=Date.now();o.src="live";LV.mem[id]=o;LVsave(o);return o},function(){delete LV.pend[id];return c?(c.src="cache",LV.mem[id]=c,c):null})}
 /* indirme bağlantısı: önce canlı manifest, olmazsa (çevrimdışı / API sınırı) yedek statik liste */
 function LVdirect(id){return LVget(id).then(function(o){if(o&&o.url)return{u:o.url,s:o.src};return{u:DIRECT[id]||null,s:DIRECT[id]?"fb":""}})}
-function LVP(i){var o=LV.mem[i];return LV.pin&&o&&o.v?" --version "+o.v:""}
+function LVP(i){var o=LV.mem[i];return LV.pin&&o&&o.v&&/^[A-Za-z0-9][A-Za-z0-9._+\-]*$/.test(String(o.v))?" --version "+o.v:""}
 var mgr="winget",qk=true,par=false;
 function cmdLines(ids,m){var P=par?'start "" /min cmd /c ':"";return ids.map(function(i){
   if(m=="choco"){var c=CHOCO[i];return c?P+"choco install "+c+" -y"+(qk?" --no-progress --limit-output":""):"REM "+fmt("Chocolatey paketi yok: {0} (winget kullan)",byId(i)[1])}
@@ -2315,7 +2328,7 @@ var CHOCO={"Google.Chrome":"googlechrome","Mozilla.Firefox":"firefox","Microsoft
 "Glarysoft.GlaryUtilities":"glaryutilities-free"};
 function getNotes(){return{winget:DICT["CMD’yi aç, yapıştır, Enter'a bas. Windows 10/11'de winget hazır gelir."]||"CMD’yi aç, yapıştır, Enter'a bas. Windows 10/11'de winget hazır gelir.",choco:DICT["CMD'yi yönetici olarak aç. Chocolatey kurulu değilse önce chocolatey.org/install adresinden kur. Paketi olmayan uygulamalar REM satırı olarak işaretlenir."]||"CMD'yi yönetici olarak aç. Chocolatey kurulu değilse önce chocolatey.org/install adresinden kur. Paketi olmayan uygulamalar REM satırı olarak işaretlenir."}}
 var NOTES={winget:"CMD’yi aç, yapıştır, Enter’a bas. Windows 10/11’de winget hazır gelir.",choco:"CMD’yi yönetici olarak aç. Chocolatey kurulu değilse önce chocolatey.org/install adresinden kur. Paketi olmayan uygulamalar REM satırı olarak işaretlenir."};
-function openLink(u){var a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();a.remove()}
+function openLink(u){if(!/^https?:\/\//i.test(String(u)))return;var a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();a.remove()}
 function output(){
   var ids=Object.keys(sel),d=$("dls");d.innerHTML="";$("cnt").textContent=ids.length?"("+ids.length+")":"";$("mnote").textContent=getNotes()[mgr];
   if(!ids.length){d.innerHTML='<div class="mu">Henüz bir şey seçmedin</div>';cmdText="REM "+tr("Henüz bir şey seçmedin");$("cmd").textContent=cmdText;return}
@@ -2349,9 +2362,9 @@ var SOCIAL=[["Instagram","",'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="1
 ["X","",'<svg viewBox="0 0 24 24"><path d="M4 4h4.6L20 20h-4.6zM4.5 20l6.3-7.2M13.2 11.2 19.5 4"/></svg>'],
 ["YouTube","",'<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>'],
 ["Telegram","",'<svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>'],
-["Discord","",'<svg viewBox="0 0 24 24"><path d="M7.5 6.3A14 14 0 0 1 12 5.3c1.5 0 3 .3 4.500 1 1.700 2.500 2.600 5.300 2.800 8.500-1.300 1-2.700 1.700-4.200 2.200l-.9-1.600M7.500 6.300C5.800 8.800 4.900 11.600 4.700 14.800c1.300 1 2.700 1.700 4.200 2.200l.9-1.600M8.300 15.400c2.400.8 4.900.8 7.400 0"/><circle cx="9.3" cy="11.6" r="1"/><circle cx="14.7" cy="11.6" r="1"/></svg>'],
-["GitHub","",'<svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.500-7-3m14 6v-3.870a3.370 3.370 0 0 0-.940-2.610c3.140-.350 6.440-1.540 6.440-7A5.440 5.440 0 0 0 20 4.770 5.070 5.070 0 0 0 19.910 1S18.730.650 16 2.480a13.380 13.380 0 0 0-7 0C6.270.650 5.090 1 5.090 1A5.070 5.070 0 0 0 5 4.770a5.440 5.440 0 0 0-1.500 3.780c0 5.420 3.300 6.610 6.440 7A3.370 3.370 0 0 0 9 18.130V22"/></svg>']];
-SOCIAL.forEach(function(x){var a=el("a","so",x[2]);a.title=x[0]+(x[1]?"":" (bağlantı eklenecek)");a.setAttribute("aria-label",x[0]);a.setAttribute("role","link");a.tabIndex=0;if(!x[1])a.setAttribute("aria-disabled","true");if(x[1]){a.href=x[1];a.target="_blank";a.rel="noopener noreferrer"}$("soc").appendChild(a)});
+["Discord","https://discord.gg/YzySsQZ7Cr",'<svg viewBox="0 0 24 24"><path d="M7.5 6.3A14 14 0 0 1 12 5.3c1.5 0 3 .3 4.500 1 1.700 2.500 2.600 5.300 2.800 8.500-1.300 1-2.700 1.700-4.200 2.200l-.9-1.600M7.500 6.300C5.800 8.800 4.900 11.600 4.700 14.800c1.300 1 2.700 1.700 4.200 2.200l.9-1.600M8.300 15.400c2.400.8 4.900.8 7.400 0"/><circle cx="9.3" cy="11.6" r="1"/><circle cx="14.7" cy="11.6" r="1"/></svg>'],
+["GitHub","https://github.com/tuzluerick/saltyget-web",'<svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.500-7-3m14 6v-3.870a3.370 3.370 0 0 0-.940-2.610c3.140-.350 6.440-1.540 6.440-7A5.440 5.440 0 0 0 20 4.770 5.070 5.070 0 0 0 19.910 1S18.730.650 16 2.480a13.380 13.380 0 0 0-7 0C6.270.650 5.090 1 5.090 1A5.070 5.070 0 0 0 5 4.770a5.440 5.440 0 0 0-1.500 3.780c0 5.420 3.300 6.610 6.440 7A3.370 3.370 0 0 0 9 18.130V22"/></svg>']];
+SOCIAL.forEach(function(x){var a=el("a","so",x[2]);a.title=x[0]+(x[1]?"":" (bağlantı eklenecek)");a.setAttribute("aria-label",x[0]);if(!x[1])a.setAttribute("aria-disabled","true");if(x[1]){a.setAttribute("role","link");a.tabIndex=0;a.href=x[1];a.target="_blank";a.rel="noopener noreferrer"}$("soc").appendChild(a)});
 /* hareketli, etkileşimli arka plan */
 (function(){var c=$("bg"),x=c.getContext("2d"),W=0,H=0,P=[],M={x:-9999,y:-9999};
   function init(){var r=window.devicePixelRatio||1;W=window.innerWidth;H=window.innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
@@ -4038,7 +4051,12 @@ Object.assign(XT,{"Sürümler yükleniyor…":"Loading versions…","{0} sürüm
   $("st").textContent=tr("Canlı sürümler alınıyor…");
   Promise.all(miss.map(LVget)).then(function(r){r.forEach(function(o,k){if(!o)LV.fail[miss[k]]=1});_o();$("st").textContent=tr("Canlı sürümler hazır")})};
  cb.onchange=function(){LV.pin=cb.checked?1:0;try{localStorage.setItem("sg-live-pin",LV.pin?"1":"0")}catch(e){}LV.fail={};output()};
- tk.onclick=function(){var t=prompt(tr("GitHub token (isteğe bağlı; API hız sınırını yükseltir, yalnızca tarayıcında saklanır):"),LV.tok);if(t==null)return;LV.tok=t.trim();LV.blocked=0;LV.fail={};try{localStorage.setItem("sg-gh-token",LV.tok)}catch(e){}output()};
+ tk.onclick=function(e){e.preventDefault();e.stopPropagation();
+  openM(tr("GitHub token (isteğe bağlı)"),'<p class="mu" style="margin:0 0 10px">'+tr("GitHub token (isteğe bağlı; API hız sınırını yükseltir, yalnızca tarayıcında saklanır):")+'</p><input id="ghtk" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit"><div class="acts" style="margin:12px 0 0"><button class="btn p" id="ghs" type="button">OK</button><button class="btn" id="ghc" type="button">'+tr("Temizle")+'</button></div>');
+  var ip=$("ghtk");ip.value=LV.tok||"";ip.focus();
+  function sv(t){LV.tok=(t||"").trim();LV.blocked=0;LV.fail={};try{localStorage.setItem("sg-gh-token",LV.tok)}catch(x){}closeM();output()}
+  $("ghs").onclick=function(){sv(ip.value)};$("ghc").onclick=function(){sv("")};
+  ip.onkeydown=function(ev){if(ev.key=="Enter")sv(ip.value);ev.stopPropagation()}};
 })();
 
 /* ===== v34: resmî sürüm akışları (GitHub API sınırından bağımsız) + manifest birleştirme ===== */
@@ -4053,7 +4071,7 @@ var LVF={
 var _LVfetch=LVfetch;
 LVfetch=function(id){var f=LVF[id],fe=f?LVgh(f.u,1).then(function(x){return f.p(JSON.parse(x))}).catch(function(){return null}):Promise.resolve(null);
  return fe.then(function(fv){return _LVfetch(id).then(function(o){if(fv){o.fv=fv;o.lag=!!(o.v&&LVcmp(fv,o.v)>0)}return o},function(e){if(fv)return{v:fv,fv:fv,np:1,vs:[],url:"",type:"",sha:"",date:"",arch:""};throw e})})};
-LVP=function(i){var o=LV.mem[i];return LV.pin&&o&&o.v&&!o.np?" --version "+o.v:""};
+LVP=function(i){var o=LV.mem[i];return LV.pin&&o&&o.v&&!o.np&&/^[A-Za-z0-9][A-Za-z0-9._+\-]*$/.test(String(o.v))?" --version "+o.v:""};
 /* kartlara/seçilenlere canlı sürüm rozeti */
 (function(){var st=document.createElement("style");st.textContent=".lvv{font-size:10px;opacity:.75;margin:0 6px;font-variant-numeric:tabular-nums}";document.head.appendChild(st);
 var _o=output;output=function(){_o.apply(this,arguments);if(OS=="linux")return;var ids=Object.keys(sel).slice(0,30);if(!ids.length)return;
@@ -4065,6 +4083,52 @@ render();
 setLang(pickLang());
 
 /* v32: dağıtım listesi kendi içinde kayar; sol sütunu kaydıran gözlemci kaldırıldı */
+
+/* ===== v36: tam yardım + dil düzeltmeleri ===== */
+(function(){
+var HN={"tr": "<ol class=\"hl\"><li><b>Platform:</b> Üstteki Windows, Linux, macOS ve BSD &amp; Haiku sekmeleri hedef sistemi seçer. Linux’ta dağıtımı, macOS’ta Homebrew komutunu görürsün.</li><li><b>Seçim:</b> Uygulamanın solundaki kutuyu işaretle. Karta tıklarsan detay, resmî site ve indirme bağlantısı açılır. Arama kutusu ada göre süzer; <b>Görünenleri seç</b> ve <b>Temizle</b> toplu işlem yapar.</li><li><b>Kategoriler:</b> Başlıktaki oklar sayfalar arasında gezer, <b>Tümü</b> kategoriyi tam sayfa açar, soldaki ok daraltır.</li><li><b>İndirme paneli:</b> <b>Hepsini anında indir</b> doğrudan indirir, <b>Hepsinin sitesine git</b> sayfaları açar, <b>.bat</b> tek dosyayla winget kurulumu yapar.</li><li><b>Komut paneli:</b> Winget veya Chocolatey komutunu <b>Kopyala</b>. <b>Sessiz</b> soru sormaz, <b>Paralel</b> hepsini aynı anda başlatır, <b>Canlı sürüm</b> güncel sürümü ekler (🔑 isteğe bağlı GitHub token).</li><li><b>Sistem tespiti:</b> Bilgisayarındaki kurulu programları komutla bulur; uygulamalarda Kurulu, Güncelle ve Sil görünür.</li><li><b>Alt simgeler:</b> Sosyal bağlantılar, Hakkında, Yardım, tema (T) ve klavye kısayolları (?).</li><li><b>Dil:</b> Üstteki dünya simgesi 13 dil arasında geçiş yapar. SaltyGet yazısı ana sayfaya, ok bir adım geri götürür.</li></ol>", "en": "<ol class=\"hl\"><li><b>Platform:</b> The Windows, Linux, macOS and BSD &amp; Haiku tabs choose the target system. On Linux you pick a distro, on macOS you get the Homebrew command.</li><li><b>Selecting:</b> Tick the box left of an app. Click a card for details, the official site and download link. The search box filters by name; <b>Select visible</b> and <b>Clear</b> work in bulk.</li><li><b>Categories:</b> The arrows in a header page through it, <b>All</b> opens the category full page, the left arrow collapses it.</li><li><b>Download panel:</b> <b>Download all instantly</b> downloads directly, <b>Open all websites</b> opens the pages, and the <b>.bat</b> installs everything through winget.</li><li><b>Command panel:</b> <b>Copy</b> the Winget or Chocolatey command. <b>Silent</b> asks nothing, <b>Parallel</b> starts all at once, <b>Live version</b> adds the latest version (🔑 optional GitHub token).</li><li><b>System detection:</b> Finds installed programs with a command; apps then show Installed, Update and Remove.</li><li><b>Bottom icons:</b> Social links, About, Help, theme (T) and keyboard shortcuts (?).</li><li><b>Language:</b> The globe icon switches between 13 languages. The SaltyGet title returns home, the arrow goes back one step.</li></ol>", "zh-TW": "<ol class=\"hl\"><li><b>平台：</b>上方的 Windows、Linux、macOS 與 BSD &amp; Haiku 分頁用來選擇目標系統。Linux 可選擇發行版，macOS 會顯示 Homebrew 指令。</li><li><b>選取：</b>勾選應用程式左側方框。點擊卡片可查看詳情、官方網站與下載連結。搜尋框依名稱篩選；<b>選取可見項目</b>與<b>清除</b>可批次操作。</li><li><b>分類：</b>標題上的箭頭可翻頁，<b>全部</b>會以整頁開啟分類，左側箭頭可收合。</li><li><b>下載面板：</b><b>立即下載全部</b>直接下載，<b>開啟全部網站</b>開啟各頁面，<b>.bat</b> 以單一檔案透過 winget 安裝。</li><li><b>指令面板：</b><b>複製</b> Winget 或 Chocolatey 指令。<b>靜默</b>不詢問，<b>平行</b>同時啟動，<b>Live version</b> 加入最新版本（🔑 為選用的 GitHub token）。</li><li><b>系統偵測：</b>以指令找出已安裝的程式；應用程式會顯示已安裝、更新與移除。</li><li><b>底部圖示：</b>社群連結、關於、說明、主題 (T) 與鍵盤快速鍵 (?)。</li><li><b>語言：</b>上方地球圖示可切換 13 種語言。點 SaltyGet 回首頁，箭頭返回上一步。</li></ol>", "zh-CN": "<ol class=\"hl\"><li><b>平台：</b>顶部的 Windows、Linux、macOS 和 BSD &amp; Haiku 标签用于选择目标系统。Linux 可选择发行版，macOS 会显示 Homebrew 命令。</li><li><b>选择：</b>勾选应用左侧的方框。点击卡片可查看详情、官方网站和下载链接。搜索框按名称筛选；<b>选择可见项</b>和<b>清除</b>可批量操作。</li><li><b>分类：</b>标题上的箭头可翻页，<b>全部</b>以整页打开分类，左侧箭头可折叠。</li><li><b>下载面板：</b><b>立即下载全部</b>直接下载，<b>打开全部网站</b>打开各页面，<b>.bat</b> 用单个文件通过 winget 安装。</li><li><b>命令面板：</b><b>复制</b> Winget 或 Chocolatey 命令。<b>静默</b>不提问，<b>并行</b>同时启动，<b>Live version</b> 加入最新版本（🔑 为可选的 GitHub token）。</li><li><b>系统检测：</b>用命令找出已安装的程序；应用会显示已安装、更新和移除。</li><li><b>底部图标：</b>社交链接、关于、帮助、主题 (T) 和键盘快捷键 (?)。</li><li><b>语言：</b>顶部地球图标可切换 13 种语言。点击 SaltyGet 回到首页，箭头返回上一步。</li></ol>"},XL={"zh-TW": {"Canlı sürüm": "即時版本", "Canlı sürümler alınıyor…": "正在取得即時版本…", "Canlı sürümler hazır": "即時版本已就緒", "TAG_W": "Windows 的批次應用程式安裝工具 · {0} 個應用程式、{1} 個分類 · 選取後一鍵下載或以單一指令安裝", "TAG_L": "Linux 的批次應用程式安裝工具 · {0} 個應用程式 · 選擇發行版並複製指令", "TAG_M": "macOS 的批次應用程式安裝工具 · {0} 個應用程式 · 複製 Homebrew 指令", "LINSUB": "選取應用程式；左側終端機面板會顯示所選發行版或套件管理員的安裝指令。清單只顯示該系統可安裝的項目。", "TITLE0": "SaltyGet – Windows、Linux、macOS、BSD 與 Haiku 批次安裝"}, "zh-CN": {"Canlı sürüm": "实时版本", "Canlı sürümler alınıyor…": "正在获取实时版本…", "Canlı sürümler hazır": "实时版本已就绪", "TAG_W": "Windows 批量应用安装工具 · {0} 个应用、{1} 个分类 · 选择后一键下载或用单条命令安装", "TAG_L": "Linux 批量应用安装工具 · {0} 个应用 · 选择发行版并复制命令", "TAG_M": "macOS 批量应用安装工具 · {0} 个应用 · 复制 Homebrew 命令", "LINSUB": "选择应用；左侧终端面板会显示所选发行版或包管理器的安装命令。列表只显示该系统可安装的项目。", "TITLE0": "SaltyGet – Windows、Linux、macOS、BSD 与 Haiku 批量安装"}, "en": {"TITLE0": "SaltyGet – Bulk Installer for Windows, Linux, macOS, BSD & Haiku"}},TI="SaltyGet – Windows, Linux, macOS, BSD ve Haiku Toplu Kurulum";
+HELP_TR=HN.tr;TITLE0=TI;
+var _sl=setLang;
+setLang=function(l,p){
+  var k=LN[l]?l:"en";
+  var h=HN[k]||HN.en;
+  XT[HELP_TR]=h;
+  var o=XL[k]||{};
+  XT[TAG_W]=o.TAG_W||XT[TAG_W];XT[TAG_L]=o.TAG_L||XT[TAG_L];XT[TAG_M]=o.TAG_M||XT[TAG_M];XT[LINSUB]=o.LINSUB||XT[LINSUB];XT[TI]=o.TITLE0||XL.en.TITLE0;
+  for(var x in o)if(x.charAt(0)!="T"&&x!="LINSUB"||x=="TAG_W"&&0)XT[x]=o[x];
+  _sl(l,p);
+  if(k!="tr")DICT[HN.tr]=h;
+  document.title=(k=="tr")?TI:tr(TI);
+  if(k!="tr")tpass();
+};
+setLang(LANG,0);
+})();
+
+/* ===== v36: açılış yükleme ekranı (ikonlar arkada önbelleğe alınır) ===== */
+(function(){
+var L=document.getElementById("ldr");if(!L)return;
+var list=APPS.slice(),n=list.length,d=0,i=0,hid=0;
+function hide(){if(hid)return;hid=1;L.className="x";setTimeout(function(){L.remove()},500)}
+function step(){var p=Math.round(d/n*100);document.getElementById("ldb").style.width=p+"%";document.getElementById("ldt").textContent=p+"%  ("+d+"/"+n+")";if(d>=n)setTimeout(hide,150)}
+function next(){if(i>=n)return;var a=list[i++],u=FAV[a[2]]||a[3],src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=256&url="+encodeURIComponent(u);
+ if(ICOK[a[2]]){d++;step();next();return}
+ var im=new Image(),f=0;function fin(ok){if(f)return;f=1;if(ok&&im.naturalWidth>=64)ICOK[a[2]]=src;d++;step();next()}
+ im.onload=function(){fin(1)};im.onerror=function(){fin(0)};setTimeout(function(){fin(0)},6000);im.src=src}
+for(var k=0;k<24;k++)next();
+setTimeout(hide,12000);
+})();
+/* v36: dil değişince eski durum yazıları ve 'Tespit yapılmadı' düzeltmesi */
+(function(){var _s=setLang;setLang=function(){var r=_s.apply(this,arguments);
+ var st=document.getElementById("st");if(st)st.textContent="";
+ var s=document.getElementById("inss");if(s&&!/\d/.test(s.textContent))s.textContent=tr("Tespit yapılmadı");return r}})();
+
+/* v37b: canlı sürüm çevirileri (13 dil) + Chrome ikonu */
+(function(){var LV={"es": ["Versión en vivo", "Obteniendo versiones…", "Versiones listas"], "de": ["Live-Version", "Versionen werden abgerufen…", "Versionen bereit"], "zh-CN": ["实时版本", "正在获取实时版本…", "实时版本已就绪"], "zh-TW": ["即時版本", "正在取得即時版本…", "即時版本已就緒"], "fr": ["Version en direct", "Récupération des versions…", "Versions prêtes"], "pt": ["Versão ao vivo", "Obtendo versões…", "Versões prontas"], "ru": ["Актуальная версия", "Получение версий…", "Версии получены"], "ar": ["أحدث إصدار", "جارٍ جلب الإصدارات…", "الإصدارات جاهزة"], "hi": ["लाइव संस्करण", "संस्करण प्राप्त हो रहे हैं…", "संस्करण तैयार"], "ja": ["最新バージョン", "バージョンを取得中…", "バージョン取得完了"], "ko": ["최신 버전", "버전 가져오는 중…", "버전 준비 완료"], "en": ["Live version", "Fetching live versions…", "Live versions ready"]};
+var _s=setLang;setLang=function(){var r=_s.apply(this,arguments);var v=LV[LANG];
+ if(v&&LANG!="tr"){DICT["Canlı sürüm"]=v[0];DICT["Canlı sürümler alınıyor…"]=v[1];DICT["Canlı sürümler hazır"]=v[2];tpass()}return r};
+setLang(LANG,0)})();
+
+(function(){var l=document.getElementById("lvl"),k=document.getElementById("lvt");if(l&&k)l.appendChild(k)})();
 </script>
 </body>
 </html>
